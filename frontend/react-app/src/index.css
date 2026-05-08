@@ -1,0 +1,132 @@
+ @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-night-950 text-slate-100 font-sans antialiased;
+    background-image: radial-gradient(at 40% 20%, #1a1a5e 0px, transparent 50%),
+                      radial-gradient(at 80% 0%,  #0d0d2b 0px, transparent 50%),
+                      radial-gradient(at 0%  50%, #1e3a5f 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+
+  /* ── Input base ──────────────────────────────────────────── */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl bg-night-900/80 border border-white/10
+           text-slate-100 placeholder-slate-500 text-sm outline-none
+           transition-all duration-200
+           focus:border-sky-glow/60 focus:ring-2 focus:ring-sky-glow/10
+           focus:bg-night-900;
+  }
+  .input-error-state {
+    @apply border-red-500/60 focus:border-red-500/80 focus:ring-red-500/10;
+  }
+
+  /* ── Primary button ──────────────────────────────────────── */
+  .btn-primary {
+    @apply w-full py-3 px-6 rounded-xl font-semibold text-sm
+           bg-gradient-to-r from-sky-glow to-blue-500
+           text-night-950 tracking-wide
+           transition-all duration-200
+           hover:shadow-glow-strong hover:scale-[1.02]
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
+           disabled:hover:shadow-none;
+  }
+
+  /* ── Ghost button ────────────────────────────────────────── */
+  .btn-ghost {
+    @apply w-full py-2.5 px-6 rounded-xl text-sm text-slate-400
+           border border-white/10 bg-transparent
+           transition-all duration-200
+           hover:border-white/20 hover:text-slate-200
+           active:scale-[0.98]
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* ── Glass card ──────────────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08]
+           rounded-2xl shadow-card;
+  }
+
+  /* ── OTP input ───────────────────────────────────────────── */
+  .otp-box {
+    @apply w-full aspect-square max-w-[52px] text-center text-xl font-bold
+           rounded-xl bg-night-900/80 border border-white/10 text-slate-100
+           outline-none transition-all duration-200
+           focus:border-sky-glow/70 focus:ring-2 focus:ring-sky-glow/15
+           focus:scale-105;
+  }
+
+  /* ── Strength bar ────────────────────────────────────────── */
+  .strength-segment {
+    @apply h-1 flex-1 rounded-full transition-all duration-300;
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  .navbar {
+    @apply sticky top-0 z-50 px-4 sm:px-8 py-4
+           bg-night-950/80 backdrop-blur-xl
+           border-b border-white/[0.06];
+  }
+
+  /* ── City card ───────────────────────────────────────────── */
+  .city-card {
+    @apply glass-card p-5 transition-all duration-300
+           hover:border-white/15 hover:-translate-y-1 hover:shadow-card-hover
+           cursor-default;
+  }
+  .city-card-favorite {
+    @apply border-amber-glow/25 hover:border-amber-glow/40;
+  }
+
+  /* ── Skeleton shimmer ────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-lg bg-white/5;
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(13,13,43,0.3);
+  border-top-color: #0d0d2b;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  display: inline-block;
+}
+.spinner-light {
+  border-color: rgba(255,255,255,0.15);
+  border-top-color: rgba(255,255,255,0.8);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Stagger delays ──────────────────────────────────────── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
