@@ -17,11 +17,11 @@ const userSchema = new mongoose.Schema(
       trim: true,
       match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email'],
     },
-    phone: {
-      type: String,
-      required: [true, 'Phone number is required'],
-      match: [/^(\+91)?[6-9]\d{9}$/, 'Please enter a valid Indian mobile number'],
-    },
+    // phone: {
+    //   type: String,
+    //   required: [true, 'Phone number is required'],
+    //   match: [/^(\+91)?[6-9]\d{9}$/, 'Please enter a valid Indian mobile number'],
+    // },
     password: {
       type: String,
       required: [true, 'Password is required'],
