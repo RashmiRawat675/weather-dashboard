@@ -206,7 +206,7 @@ const Register = () => {
     setLoading(true);
     try {
       const res = await authAPI.sendOTP({ name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() });
-      toast.success(res.data.message || 'OTP bheja gaya!');
+      toast.success(res.data.message || 'OTP send to your phone!');
       if (res.data.debug_otp) toast(`Dev OTP: ${res.data.debug_otp}`, { icon: '🔑', duration: 12000 });
       setOtp('');
       setStep(STEPS.OTP);
