@@ -18,10 +18,10 @@ const DetailsStep = ({ form, errors, onChange, onNext, loading }) => (
     </div>
 
     <Input
-      label="Poora naam"
+      label="Full name"
       icon="👤"
       type="text"
-      placeholder="Jaise: Rahul Sharma"
+      placeholder="eg: Rahul Sharma"
       value={form.name}
       onChange={(e) => onChange('name', e.target.value)}
       error={errors.name}
@@ -37,17 +37,7 @@ const DetailsStep = ({ form, errors, onChange, onNext, loading }) => (
       onChange={(e) => onChange('email', e.target.value)}
       error={errors.email}
     />
-
-    <Input
-      label="Mobile number"
-      icon="📱"
-      type="tel"
-      placeholder="+91 98765 43210"
-      value={form.phone}
-      onChange={(e) => onChange('phone', e.target.value)}
-      error={errors.phone}
-    />
-
+ 
     <div className="pt-2">
       <button className="btn-primary" onClick={onNext} disabled={loading}>
         {loading ? <><Spinner /> <span className="ml-2">OTP bhej rahe hain...</span></> : 'OTP Bhejein →'}
